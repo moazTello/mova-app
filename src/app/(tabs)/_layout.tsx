@@ -1,3 +1,4 @@
+import { CartTabIcon } from "@/components/CartTabIcon";
 import { Colors } from "@/constants/theme";
 import { useCart } from "@/hooks/useCart";
 import { Ionicons } from "@expo/vector-icons";
@@ -16,6 +17,8 @@ const tabs: { name: string; label: string; icon: IconName }[] = [
 export default function TabsLayout() {
   const { data: cart } = useCart();
   const cartCount = cart?.items.length ?? 0;
+  const cartQuantity =
+    cart?.items.reduce((sum, item) => sum + item.quantity, 0) ?? 0;
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   return (
@@ -40,17 +43,18 @@ export default function TabsLayout() {
           key={tab.name}
           name={tab.name}
           options={{
-            tabBarBadge:
-              tab.name === "cart" && cartCount > 0 ? cartCount : undefined,
-            tabBarBadgeStyle: {
-              backgroundColor: Colors.gold,
-              color: Colors.white,
-              fontSize: 10,
-            },
             title: t(tab.label),
-            tabBarIcon: ({ color, size }) => (
-              <Ionicons name={tab.icon} color={color} size={size} />
-            ),
+            tabBarIcon: ({ color, size }) =>
+              tab.name === "cart" ? (
+                <CartTabIcon
+                  color={color}
+                  size={size}
+                  count={cartCount}
+                  totalQuantity={cartQuantity}
+                />
+              ) : (
+                <Ionicons name={tab.icon} color={color} size={size} />
+              ),
           }}
         />
       ))}

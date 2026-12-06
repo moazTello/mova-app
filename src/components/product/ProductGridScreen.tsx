@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { FlatList, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/AppText';
 import { BackHeader } from '@/components/BackHeader';
 import { ErrorState } from '@/components/ErrorState';
 import { ProductCard } from '@/components/product/ProductCard';
+import { FadeInItem } from '@/components/FadeInItem';
+import { PressableScale } from '@/components/PressableScale';
+import { ProductGridSkeleton } from '@/components/Skeleton';
 import { useProducts } from '@/hooks/useProducts';
 import { ProductFilters } from '@/services/products';
 import { Product } from '@/types/product';
@@ -59,17 +62,17 @@ export function ProductGridScreen({ title, filters = {}, emptyText }: Props) {
         {SORTS.map((s) => {
           const active = s === sort;
           return (
-            <Pressable key={s} onPress={() => setSort(s)} style={[styles.chip, active && styles.chipActive]}>
+            <PressableScale key={s} onPress={() => setSort(s)} style={[styles.chip, active && styles.chipActive]} scaleTo={0.93}>
               <AppText variant="caption" color={active ? Colors.background : Colors.text}>
                 {t(`catalog.${s}`)}
               </AppText>
-            </Pressable>
+            </PressableScale>
           );
         })}
       </ScrollView>
 
       {isLoading ? (
-        <ActivityIndicator color={Colors.primary} style={{ marginTop: Spacing.xl }} />
+        <ProductGridSkeleton cardWidth={cardWidth} />
       ) : isError ? (
         <ErrorState error={error} onRetry={refetch} />
       ) : (
@@ -91,12 +94,14 @@ export function ProductGridScreen({ title, filters = {}, emptyText }: Props) {
               {emptyText}
             </AppText>
           }
-          renderItem={({ item }) => (
-            <ProductCard
-              product={item}
-              width={cardWidth}
-              onPress={() => router.push({ pathname: '/product/[id]', params: { id: item.id } })}
-            />
+          renderItem={({ item, index }) => (
+            <FadeInItem index={index}>
+              <ProductCard
+                product={item}
+                width={cardWidth}
+                onPress={() => router.push({ pathname: '/product/[id]', params: { id: item.id } })}
+              />
+            </FadeInItem>
           )}
         />
       )}

@@ -1,5 +1,6 @@
 import { AppText } from "@/components/AppText";
-import { PaymentInfo } from "@/constants/payment";
+import { Skeleton } from "@/components/Skeleton";
+import { usePaymentInfo } from "@/hooks/usePaymentInfo";
 import { Colors, Radius, Spacing } from "@/constants/theme";
 import { Ionicons } from "@expo/vector-icons";
 import * as Clipboard from "expo-clipboard";
@@ -9,6 +10,8 @@ import { Pressable, StyleSheet, View } from "react-native";
 export function PaymentInfoCard() {
   const { t } = useTranslation();
   const [copied, setCopied] = useState<string | null>(null);
+  const { data, isLoading, isError, refetch } = usePaymentInfo();
+  const methods = data?.methods ?? [];
 
   const copy = async (value: string) => {
     await Clipboard.setStringAsync(value);
@@ -22,8 +25,24 @@ export function PaymentInfoCard() {
         {t("checkout.paymentHint")}
       </AppText>
 
-      {PaymentInfo.methods.map((m) => (
-        <View key={m.label} style={styles.method}>
+      {isLoading && (
+        <>
+          <Skeleton height={56} />
+          <Skeleton width="40%" />
+        </>
+      )}
+
+      {!isLoading && (isError || methods.length === 0) && (
+        <Pressable onPress={() => refetch()} style={styles.empty}>
+          <Ionicons name="alert-circle-outline" size={20} color={Colors.wood} />
+          <AppText variant="caption" color={Colors.wood} style={{ flex: 1 }}>
+            {t("checkout.paymentUnavailable")}
+          </AppText>
+        </Pressable>
+      )}
+
+      {methods.map((m) => (
+        <View key={`${m.label}-${m.value}`} style={styles.method}>
           <Ionicons name="wallet-outline" size={20} color={Colors.primary} />
           <View style={{ flex: 1 }}>
             <AppText variant="caption" color={Colors.textMuted}>
@@ -46,9 +65,11 @@ export function PaymentInfoCard() {
           </Pressable>
         </View>
       ))}
-      <AppText variant="caption" color={Colors.textMuted}>
-        {t("checkout.accountName")}: {PaymentInfo.accountName}
-      </AppText>
+      {!!data?.account_name && methods.length > 0 && (
+        <AppText variant="caption" color={Colors.textMuted}>
+          {t("checkout.accountName")}: {data.account_name}
+        </AppText>
+      )}
     </View>
   );
 }
@@ -71,4 +92,12 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   copy: { padding: 6 },
+  empty: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.sm,
+    padding: Spacing.md,
+    borderRadius: Radius.sm,
+    backgroundColor: "#FBF4E6",
+  },
 });

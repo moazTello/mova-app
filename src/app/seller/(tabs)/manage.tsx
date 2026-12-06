@@ -64,6 +64,14 @@ export default function AdminManage() {
           onPress={() => go('/admin/reports')}
         />
       </View>
+      <View style={styles.grid}>
+        <AdminTile
+          icon="wallet-outline"
+          title={t('admin.payment')}
+          desc={t('admin.paymentDesc')}
+          onPress={() => go('/admin/payment')}
+        />
+      </View>
     </Screen>
   );
 }

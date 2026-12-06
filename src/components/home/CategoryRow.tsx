@@ -5,13 +5,10 @@ import { useCategories } from "@/hooks/useCategories";
 import { Category } from "@/types/category";
 import { categoryIcon } from "@/utils/category";
 import { Ionicons } from "@expo/vector-icons";
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  StyleSheet,
-  View,
-} from "react-native";
+import { FadeInItem } from "@/components/FadeInItem";
+import { PressableScale } from "@/components/PressableScale";
+import { CategoryRowSkeleton } from "@/components/Skeleton";
+import { FlatList, StyleSheet, View } from "react-native";
 type Props = {
   onPressCategory?: (category: Category) => void;
 };
@@ -20,12 +17,7 @@ export function CategoryRow({ onPressCategory }: Props) {
   const { data, isLoading, isError, error, refetch } = useCategories();
 
   if (isLoading) {
-    return (
-      <ActivityIndicator
-        color={Colors.primary}
-        style={{ marginVertical: Spacing.lg }}
-      />
-    );
+    return <CategoryRowSkeleton />;
   }
 
   if (isError) return <ErrorState error={error} onRetry={refetch} compact />;
@@ -39,19 +31,25 @@ export function CategoryRow({ onPressCategory }: Props) {
       //   keyExtractor={(item) => String(item.id)}
       keyExtractor={(item) => item.id}
       contentContainerStyle={styles.list}
-      renderItem={({ item }) => (
-        <Pressable style={styles.item} onPress={() => onPressCategory?.(item)}>
-          <View style={styles.circle}>
-            <Ionicons
-              name={categoryIcon(item)}
-              size={26}
-              color={Colors.primary}
-            />
-          </View>
-          <AppText variant="caption" center numberOfLines={1}>
-            {item.name}
-          </AppText>
-        </Pressable>
+      renderItem={({ item, index }) => (
+        <FadeInItem index={index}>
+          <PressableScale
+            style={styles.item}
+            onPress={() => onPressCategory?.(item)}
+            scaleTo={0.92}
+          >
+            <View style={styles.circle}>
+              <Ionicons
+                name={categoryIcon(item)}
+                size={26}
+                color={Colors.primary}
+              />
+            </View>
+            <AppText variant="caption" center numberOfLines={1}>
+              {item.name}
+            </AppText>
+          </PressableScale>
+        </FadeInItem>
       )}
     />
   );

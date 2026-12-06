@@ -1,20 +1,17 @@
 import { ErrorState } from "@/components/ErrorState";
+import { FadeInItem } from "@/components/FadeInItem";
 import { ProductCard } from "@/components/product/ProductCard";
-import { Colors, Spacing } from "@/constants/theme";
+import { ProductRowSkeleton } from "@/components/Skeleton";
+import { Spacing } from "@/constants/theme";
 import { useProducts } from "@/hooks/useProducts";
 import { router } from "expo-router";
-import { ActivityIndicator, FlatList } from "react-native";
+import { FlatList } from "react-native";
 
 export function ProductRow() {
   const { data, isLoading, isError, error, refetch } = useProducts();
 
   if (isLoading) {
-    return (
-      <ActivityIndicator
-        color={Colors.primary}
-        style={{ marginVertical: Spacing.lg }}
-      />
-    );
+    return <ProductRowSkeleton />;
   }
 
   if (isError) return <ErrorState error={error} onRetry={refetch} compact />;
@@ -27,13 +24,15 @@ export function ProductRow() {
       showsHorizontalScrollIndicator={false}
       keyExtractor={(item) => item.id}
       contentContainerStyle={{ gap: Spacing.md }}
-      renderItem={({ item }) => (
-        <ProductCard
-          product={item}
-          onPress={() =>
-            router.push({ pathname: "/product/[id]", params: { id: item.id } })
-          }
-        />
+      renderItem={({ item, index }) => (
+        <FadeInItem index={index}>
+          <ProductCard
+            product={item}
+            onPress={() =>
+              router.push({ pathname: "/product/[id]", params: { id: item.id } })
+            }
+          />
+        </FadeInItem>
       )}
     />
   );

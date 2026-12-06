@@ -1,7 +1,8 @@
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/AppText';
+import { PressableScale } from '@/components/PressableScale';
 import { Product } from '@/types/product';
 import { formatPrice, productImage } from '@/utils/product';
 import { Colors, Radius, Spacing } from '@/constants/theme';
@@ -18,7 +19,7 @@ export function ProductCard({ product, width = 160, onPress }: Props) {
   const outOfStock = product.stock <= 0;
 
   return (
-    <Pressable style={[styles.card, { width }]} onPress={onPress}>
+    <PressableScale style={[styles.card, { width }]} onPress={onPress} scaleTo={0.97}>
       <View style={styles.imageBox}>
         {image ? (
           <Image source={{ uri: image }} style={styles.image} />
@@ -53,7 +54,7 @@ export function ProductCard({ product, width = 160, onPress }: Props) {
           {formatPrice(product.price)}
         </AppText>
       </View>
-    </Pressable>
+    </PressableScale>
   );
 }
 
