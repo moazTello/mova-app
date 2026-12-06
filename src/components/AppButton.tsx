@@ -2,12 +2,12 @@ import { Colors, Radius, Spacing } from "@/constants/theme";
 import { Ionicons } from "@expo/vector-icons";
 import {
   ActivityIndicator,
-  Pressable,
   StyleProp,
   StyleSheet,
   ViewStyle,
 } from "react-native";
 import { AppText } from "./AppText";
+import { PressableScale } from "./PressableScale";
 
 type Variant = "primary" | "outline" | "light" | "ghost";
 
@@ -36,13 +36,12 @@ export function AppButton({
     textColor ?? (variant === "primary" ? Colors.background : Colors.primary);
 
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       disabled={disabled || loading}
-      style={({ pressed }) => [
+      style={[
         styles.base,
         styles[variant],
-        pressed && { opacity: 0.8 },
         (disabled || loading) && { opacity: 0.6 },
         style,
       ]}
@@ -60,7 +59,7 @@ export function AppButton({
           {icon && <Ionicons name={icon} size={20} color={color} />}
         </>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
 
