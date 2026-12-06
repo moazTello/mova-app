@@ -30,7 +30,8 @@ export default function Register() {
     try {
       const res = await authService.register({
         name,
-        email,
+        // الإيميل اختياري: منبعته بس إذا المستخدم كتب شي
+        ...(email.trim() ? { email: email.trim().toLowerCase() } : {}),
         phone_number: phone,
         password,
         password_confirmation: passwordConfirmation,
@@ -79,7 +80,7 @@ export default function Register() {
         />
         <AppInput
           icon="mail-outline"
-          placeholder={t("auth.email")}
+          placeholder={t("auth.emailOptional")}
           value={email}
           onChangeText={setEmail}
           keyboardType="email-address"

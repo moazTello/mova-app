@@ -159,7 +159,7 @@ export default function EditProfile() {
         /> */}
         <PhoneInput value={phone} onChange={setPhone} error={errors.phone_number} />
         <View>
-          <AppInput icon="mail-outline" value={user?.email} editable={false} style={{ color: Colors.textMuted }} />
+          <AppInput icon="mail-outline" value={user?.email ?? ''} placeholder={t('auth.email')} editable={false} style={{ color: Colors.textMuted }} />
           <AppText variant="small" color={Colors.textMuted} style={{ marginTop: 4, marginStart: Spacing.md }}>
             {t('profile.emailHint')}
           </AppText>

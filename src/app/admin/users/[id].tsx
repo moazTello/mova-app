@@ -90,7 +90,7 @@ export default function AdminUserDetails() {
           <View style={{ flex: 1, gap: 2 }}>
             <AppText variant="h3">{user.name}</AppText>
             <AppText variant="caption" color={Colors.textMuted}>
-              {user.email}
+              {user.email || user.phone_number || '—'}
             </AppText>
           </View>
         </View>

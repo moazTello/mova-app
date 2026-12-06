@@ -7,11 +7,11 @@ import { Transaction } from '@/types/balance';
 import { Category } from '@/types/category';
 function normalizeSeller(raw: any): PendingSeller {
   // الحالة 1: مستخدم وجوّاته seller_info
-  if (raw.seller_info || raw.email) {
+  if (raw.seller_info || raw.email || (raw.name && !raw.user)) {
     return {
       userId: raw.id,
       name: raw.name,
-      email: raw.email,
+      email: raw.email ?? null,
       phone: raw.phone_number,
       createdAt: raw.created_at,
       info: raw.seller_info ?? {},
@@ -21,7 +21,7 @@ function normalizeSeller(raw: any): PendingSeller {
   return {
     userId: raw.user?.id ?? raw.user_id,
     name: raw.user?.name ?? '',
-    email: raw.user?.email ?? '',
+    email: raw.user?.email ?? null,
     phone: raw.user?.phone_number,
     createdAt: raw.created_at,
     info: raw,

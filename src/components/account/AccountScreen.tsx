@@ -54,7 +54,9 @@ export function AccountScreen({ topItems, subtitle }: Props) {
         <View style={{ flex: 1, gap: 2 }}>
           <AppText variant="h3">{user?.name ?? t("account.guest")}</AppText>
           <AppText variant="caption" color={Colors.textMuted}>
-            {subtitle ?? user?.email ?? t("account.guestMsg")}
+            {subtitle ??
+              (user ? user.email || user.phone_number : null) ??
+              t("account.guestMsg")}
           </AppText>
         </View>
       </Pressable>

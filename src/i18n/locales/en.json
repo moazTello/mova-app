@@ -16,6 +16,7 @@
     "login": "Login",
     "register": "Create account",
     "email": "Email",
+    "emailOptional": "Email (optional)",
     "emailOrPhone": "Email or phone number",
     "password": "Password",
     "rememberMe": "Remember me",
@@ -221,7 +222,10 @@
     "editTitle": "Shop details",
     "editWarning": "Editing your shop details may require a new admin review",
     "save": "Save changes",
-    "saved": "Shop details saved"
+    "saved": "Shop details saved",
+    "agreePrefix": "I confirm that I have read and agree to the",
+    "policyLink": "MOVA Seller Policy",
+    "agreeRequired": "You must accept the Seller Policy to continue"
   },
   "sellerTabs": {
     "dashboard": "Dashboard",
@@ -267,7 +271,16 @@
     "addVideo": "Add video",
     "videoCount": "{{count}} video(s)",
     "videoHint": "A short clip showing the product (up to 20 MB)",
-    "videoTooLarge": "This video is larger than 20 MB. Choose a shorter or lower-quality clip."
+    "videoTooLarge": "This video is larger than 20 MB. Choose a shorter or lower-quality clip.",
+    "dimensions": "Dimensions (cm)",
+    "dimensionRequired": "Required",
+    "dimensionsHint": "Length, width, height and depth are required",
+    "dim": {
+      "Length": "Length",
+      "Width": "Width",
+      "Height": "Height",
+      "Depth": "Depth"
+    }
   },
   "sellerOrders": {
     "title": "Orders",
@@ -401,12 +414,12 @@
   },
   "forgot": {
     "title": "Reset password",
-    "phoneSubtitle": "Enter your account email and we'll send a code via WhatsApp to your verified number",
+    "phoneSubtitle": "Enter your email or phone number and we'll send a code via WhatsApp to your verified number",
     "send": "Send code",
-    "resetSubtitle": "Enter the code sent via WhatsApp to the number linked to {{email}} and your new password",
+    "resetSubtitle": "Enter the code sent via WhatsApp to the number linked to {{identifier}} and your new password",
     "reset": "Change password",
     "success": "Password changed. You can sign in now",
-    "changePhone": "Change email"
+    "changePhone": "Change email or phone"
   },
   "support": {
     "title": "Help & support",

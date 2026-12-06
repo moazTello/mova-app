@@ -16,7 +16,7 @@ export default function ForgotPassword() {
   const { t } = useTranslation();
   const [step, setStep] = useState<'phone' | 'reset'>('phone');
 
-  const [email, setEmail] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [otp, setOtp] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -41,7 +41,7 @@ export default function ForgotPassword() {
     setErrors({});
     setLoading(true);
     try {
-      await authService.forgotPassword(email.trim());
+      await authService.forgotPassword(identifier);
       setStep('reset');
       setSeconds(RESEND_SECONDS);
     } catch (e) {
@@ -56,7 +56,7 @@ export default function ForgotPassword() {
     setLoading(true);
     try {
       await authService.resetPassword({
-        email: email.trim(),
+        identifier,
         otp,
         password,
         password_confirmation: confirm,
@@ -74,16 +74,16 @@ export default function ForgotPassword() {
       <AuthScreen title={t('forgot.title')} subtitle={t('forgot.phoneSubtitle')}>
         <View style={styles.form}>
           <AppInput
-            icon="mail-outline"
-            placeholder={t('auth.email')}
-            value={email}
-            onChangeText={setEmail}
+            icon="person-outline"
+            placeholder={t('auth.emailOrPhone')}
+            value={identifier}
+            onChangeText={setIdentifier}
             keyboardType="email-address"
             autoCapitalize="none"
-            autoComplete="email"
-            error={errors.email}
+            autoCorrect={false}
+            error={errors.email ?? errors.phone_number}
           />
-          <AppButton title={t('forgot.send')} onPress={sendCode} loading={loading} disabled={!email.trim()} />
+          <AppButton title={t('forgot.send')} onPress={sendCode} loading={loading} disabled={!identifier.trim()} />
         </View>
         <BackToLogin />
       </AuthScreen>
@@ -91,12 +91,12 @@ export default function ForgotPassword() {
   }
 
   return (
-    <AuthScreen title={t('forgot.title')} subtitle={t('forgot.resetSubtitle', { email })}>
+    <AuthScreen title={t('forgot.title')} subtitle={t('forgot.resetSubtitle', { identifier: identifier.trim() })}>
       <View style={styles.form}>
         <OtpInput value={otp} onChange={setOtp} />
-        {!!(errors.otp || errors.email) && (
+        {!!(errors.otp || errors.email || errors.phone_number) && (
           <AppText variant="caption" color={Colors.danger} center>
-            {errors.otp ?? errors.email}
+            {errors.otp ?? errors.email ?? errors.phone_number}
           </AppText>
         )}
 

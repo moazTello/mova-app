@@ -24,7 +24,7 @@ export function UserRow({ user, onPress }: { user: User; onPress: () => void }) 
           {user.seller_info?.shop_name ?? user.name}
         </AppText>
         <AppText variant="small" color={Colors.textMuted} numberOfLines={1}>
-          {user.email}
+          {user.email || user.phone_number || '—'}
         </AppText>
         <View style={styles.tags}>
           <View style={[styles.tag, { backgroundColor: ROLE_COLOR[user.role] }]}>

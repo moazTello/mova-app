@@ -12,7 +12,7 @@ export const orderCustomer = (o: AdminOrder) => o.customer ?? o.user;
 export type PendingSeller = {
   userId: string;
   name: string;
-  email: string;
+  email: string | null;
   phone?: string | null;
   createdAt?: string;
   info: Partial<SellerInfo>;
