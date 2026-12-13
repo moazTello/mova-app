@@ -17,15 +17,22 @@ const DIRECTION_KEY = StorageKeys.directionApplied;
 
 async function applyDirection(lang: AppLanguage) {
   const shouldBeRTL = lang === 'ar';
-  if (I18nManager.isRTL === shouldBeRTL) return;
 
-  // حماية من الـ reload اللانهائي إذا الـ RTL ما انطبق
+  // منثبّت الإعداد دايماً، حتى لو ما رح نعمل reload هلق،
+  // مشان ينطبق بأول تشغيل جاي (مثلاً بعد تفعيل supportsRTL ببيلد جديد)
+  I18nManager.allowRTL(true);
+  I18nManager.forceRTL(shouldBeRTL);
+
+  if (I18nManager.isRTL === shouldBeRTL) {
+    await AsyncStorage.removeItem(DIRECTION_KEY);
+    return;
+  }
+
+  // حماية من الـ reload اللانهائي إذا الـ RTL ما انطبق (مثلاً بـ Expo Go)
   const applied = await AsyncStorage.getItem(DIRECTION_KEY);
   if (applied === lang) return;
 
   await AsyncStorage.setItem(DIRECTION_KEY, lang);
-  I18nManager.allowRTL(true);
-  I18nManager.forceRTL(shouldBeRTL);
   await reloadAppAsync();
 }
 

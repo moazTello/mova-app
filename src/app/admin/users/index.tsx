@@ -127,6 +127,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.white,
+    minHeight:33,
+    minWidth:65
   },
   chipActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
   list: { padding: Spacing.md, gap: Spacing.sm, flexGrow: 1 },

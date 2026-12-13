@@ -3,7 +3,23 @@ import { AppInput } from "@/components/AppInput";
 import { AppText } from "@/components/AppText";
 import { BackHeader } from "@/components/BackHeader";
 import { FormSection } from "@/components/FormSection";
+import {
+  FOOTER_KEYBOARD_OFFSET,
+  KeyboardFooter,
+} from "@/components/KeyboardFooter";
 import { CategoryPicker } from "@/components/seller/CategoryPicker";
+import {
+  DIMENSION_DB_NAMES,
+  DIMENSION_KEYS,
+  DimensionErrors,
+  DimensionKey,
+  Dimensions,
+  DimensionsInput,
+  EMPTY_DIMENSIONS,
+  isDimensionOption,
+  normalizeDimension,
+  validateDimensions,
+} from "@/components/seller/DimensionsInput";
 import { ImagesPicker } from "@/components/seller/ImagesPicker";
 import { OptionsEditor } from "@/components/seller/OptionsEditor";
 import { Colors, Spacing } from "@/constants/theme";
@@ -22,10 +38,8 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
-import { KeyboardFooter, FOOTER_KEYBOARD_OFFSET } from "@/components/KeyboardFooter";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
 const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
 
 export default function EditProduct() {
@@ -50,7 +64,13 @@ export default function EditProduct() {
   const [categoryId, setCategoryId] = useState<string>();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loaded, setLoaded] = useState(false);
-
+  const [dimensions, setDimensions] = useState<Dimensions>(EMPTY_DIMENSIONS);
+  const [dimErrors, setDimErrors] = useState<DimensionErrors>({});
+  const [savingDims, setSavingDims] = useState(false);
+  const findDimOption = (key: DimensionKey) =>
+    product?.options?.find(
+      (o) => o.option_name?.trim() === DIMENSION_DB_NAMES[key],
+    );
   // منعبّي الحقول مرة وحدة بس، مشان تحديثات الخيارات والصور ما تمسح تعديلات المستخدم
   useEffect(() => {
     if (product && !loaded) {
@@ -59,6 +79,12 @@ export default function EditProduct() {
       setPrice(String(product.price));
       setStock(String(product.stock));
       setCategoryId(product.category?.id);
+      const dims = { ...EMPTY_DIMENSIONS };
+      for (const key of DIMENSION_KEYS) {
+        const opt = findDimOption(key);
+        if (opt) dims[key] = String(opt.option_value);
+      }
+      setDimensions(dims);
       setLoaded(true);
     }
   }, [product, loaded]);
@@ -95,6 +121,10 @@ export default function EditProduct() {
   const imageUrls = (product.images ?? [])
     .map(mediaUrl)
     .filter(Boolean) as string[];
+  // خيارات الأبعاد بتتعدّل من حقولها، فما منعرضها مع باقي الخيارات
+  const otherOptions = (product.options ?? []).filter(
+    (o) => !isDimensionOption(o.option_name),
+  );
   const pickVideo = async () => {
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) return Alert.alert(t("checkout.permissionDenied"));
@@ -113,8 +143,38 @@ export default function EditProduct() {
     }
     addVideos.mutate([video.uri], { onError });
   };
-  const onSave = () => {
+  const syncDimensions = async () => {
+    for (const key of DIMENSION_KEYS) {
+      const value = normalizeDimension(dimensions[key]);
+      const existing = findDimOption(key);
+      if (existing && String(existing.option_value) === value) continue;
+
+      await addOption.mutateAsync({
+        option_name: DIMENSION_DB_NAMES[key],
+        option_value: value,
+      });
+      if (existing?.id) await deleteOption.mutateAsync(existing.id);
+    }
+  };
+
+  const onSave = async () => {
     setErrors({});
+    const dimErrs = validateDimensions(
+      dimensions,
+      t("productForm.dimensionRequired"),
+    );
+    setDimErrors(dimErrs);
+    if (Object.keys(dimErrs).length) return;
+
+    try {
+      setSavingDims(true);
+      await syncDimensions();
+    } catch (e) {
+      return onError(e);
+    } finally {
+      setSavingDims(false);
+    }
+
     update.mutate(
       {
         name: name.trim(),
@@ -224,7 +284,16 @@ export default function EditProduct() {
             error={errors.category_id}
           />
         </FormSection>
-
+        <FormSection
+          title={t("productForm.dimensions")}
+          hint={t("productForm.dimensionsHint")}
+        >
+          <DimensionsInput
+            value={dimensions}
+            onChange={setDimensions}
+            errors={dimErrors}
+          />
+        </FormSection>
         <FormSection
           title={t("productForm.options")}
           hint={t("productForm.instantSave")}
@@ -235,10 +304,10 @@ export default function EditProduct() {
             }}
           >
             <OptionsEditor
-              options={product.options ?? []}
+              options={otherOptions}
               onAdd={(o) => addOption.mutate(o, { onError })}
               onRemove={(i) => {
-                const optionId = product.options[i]?.id;
+                const optionId = otherOptions[i]?.id;
                 if (optionId) deleteOption.mutate(optionId, { onError });
               }}
             />
@@ -252,7 +321,7 @@ export default function EditProduct() {
         <AppButton
           title={t("productForm.save")}
           onPress={onSave}
-          loading={update.isPending}
+          loading={update.isPending || savingDims}
         />
       </KeyboardFooter>
     </View>

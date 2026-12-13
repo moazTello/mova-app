@@ -51,6 +51,7 @@ export function AppButton({
       ) : (
         <>
           <AppText
+            center
             weight={variant === "light" ? "medium" : "bold"}
             color={color}
           >

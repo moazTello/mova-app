@@ -29,11 +29,12 @@ export function AppText({
 
   return (
     <Text
-      textBreakStrategy="simple"
       style={[
         styles.base,
-        { fontSize, color
-          , fontFamily: Fonts[lang][weight ?? defaultWeight] 
+        {
+          fontSize,
+          color,
+          fontFamily: Fonts[lang][weight ?? defaultWeight],
         },
         center && styles.center,
         style,
@@ -44,8 +45,6 @@ export function AppText({
 }
 
 const styles = StyleSheet.create({
-  base: { textAlign: "left"
-  },
-  center: { textAlign: "center"
-   },
+  base: { textAlign: "left" },
+  center: { textAlign: "center" },
 });

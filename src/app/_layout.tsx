@@ -15,7 +15,7 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useState } from "react";
-import { View } from "react-native";
+import { I18nManager, View } from "react-native";
 // import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AnimatedSplash } from "@/components/AnimatedSplash";
 import { AppButton } from "@/components/AppButton";
@@ -55,8 +55,15 @@ export default function RootLayout() {
 
   const ready = appReady && fontsLoaded;
 
-// ما منحدد اتجاه قبل ما نعرف اللغة، وإلا 'ltr' بيلغي الـ RTL الـ native
-const direction = ready ? (i18n.language === 'ar' ? 'rtl' : 'ltr') : undefined;
+  // الاتجاه الأصلي (I18nManager) هو الأساس. style.direction بس احتياط إذا ما انطبق
+  // (مثلاً بـ Expo Go)، لأنو على أندرويد بيخلي النص العربي ينقص بعد الرجوع للشاشة
+  const wantRTL = i18n.language === "ar";
+  const direction =
+    ready && I18nManager.isRTL !== wantRTL
+      ? wantRTL
+        ? "rtl"
+        : "ltr"
+      : undefined;
 
   // useEffect(() => {
   //   if (ready) SplashScreen.hideAsync();

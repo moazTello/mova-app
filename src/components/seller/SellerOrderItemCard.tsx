@@ -90,12 +90,11 @@ export function SellerOrderItemCard({ item }: { item: SellerOrderItem }) {
             },
           ]}
         >
-          <AppText variant="small" color={Colors.white}>
+          <AppText variant="small" color={Colors.white} numberOfLines={1}>
             {statusLabel}
           </AppText>
         </View>
       </View>
-
       <View style={styles.body}>
         <View style={styles.imageBox}>
           {item.product.image ? (
@@ -211,7 +210,7 @@ const styles = StyleSheet.create({
   },
   image: { width: "100%", height: "100%" },
   row: { flexDirection: "row", alignItems: "flex-start", gap: 4 },
-  action: { height: 44, marginTop: Spacing.xs },
+  action: { marginTop: Spacing.xs },
   notice: {
     flexDirection: "row",
     alignItems: "center",

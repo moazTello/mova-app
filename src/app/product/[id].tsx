@@ -186,6 +186,9 @@ export default function ProductDetails() {
         </View>
       </ScrollView>
 
+      {/* خلفية ورا الستيتوس بار، مشان الصور والنصوص ما يمرقوا تحت الأيقونات وقت الـ scroll */}
+      <View style={[styles.statusScrim, { height: insets.top }]} />
+
       {/* الشريط السفلي */}
       <View
         style={[
@@ -212,6 +215,14 @@ export default function ProductDetails() {
 }
 
 const styles = StyleSheet.create({
+  statusScrim: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: "rgba(248, 246, 241, 0.85)",
+    pointerEvents: "none",
+  },
   center: {
     flex: 1,
     alignItems: "center",

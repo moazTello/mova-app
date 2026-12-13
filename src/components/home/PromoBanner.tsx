@@ -22,7 +22,7 @@ export function PromoBanner({ onPress }: Props) {
       </View>
 
       <Image
-        source={require('../../../assets/images/onboarding-1.jpeg')}
+        source={require('../../../assets/images/onboarding-3.jpeg')}
         style={styles.image}
         resizeMode="cover"
       />

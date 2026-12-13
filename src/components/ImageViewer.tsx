@@ -2,6 +2,7 @@ import { Image, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { authImageSource } from '@/utils/media';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
 
 type Props = { uri: string | null; onClose: () => void };
 
@@ -9,7 +10,16 @@ export function ImageViewer({ uri, onClose }: Props) {
   const insets = useSafeAreaInsets();
 
   return (
-    <Modal visible={!!uri} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal
+      visible={!!uri}
+      transparent
+      animationType="fade"
+      onRequestClose={onClose}
+      statusBarTranslucent
+      navigationBarTranslucent
+    >
+      {/* الخلفية سودا، فأيقونات الستيتوس بار لازم تكون فاتحة */}
+      {!!uri && <StatusBar style="light" />}
       <View style={styles.backdrop}>
         {uri && <Image source={authImageSource(uri)} style={styles.image} resizeMode="contain" />}
         <Pressable onPress={onClose} style={[styles.close, { top: insets.top + 12 }]} hitSlop={10}>
