@@ -45,7 +45,8 @@ export default function SupportScreen() {
             icon="logo-whatsapp"
             label={t('support.whatsapp')}
             value={t('support.whatsappDesc')}
-            onPress={() => Linking.openURL(`https://wa.me/${Support.whatsapp}`)}
+            // onPress={() => Linking.openURL(`https://wa.me/${Support.whatsapp}`)}
+            onPress={() => Linking.openURL(`https://wa.me/${Support.whatsapp.replace(/\D/g, "")}`)}
           />
           <MenuRow
             icon="call-outline"

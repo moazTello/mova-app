@@ -462,5 +462,6 @@
     "new": "New address",
     "saveForLater": "Save this address for later",
     "noLabel": "Address"
-  }
+  },
+  "phone": { "chooseCountry": "Choose country" }
 }

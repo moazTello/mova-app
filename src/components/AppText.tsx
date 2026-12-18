@@ -35,6 +35,7 @@ export function AppText({
           fontSize,
           color,
           fontFamily: Fonts[lang][weight ?? defaultWeight],
+          ...(lang === "ar" && { lineHeight: Math.round(fontSize * 1.7) }),
         },
         center && styles.center,
         style,

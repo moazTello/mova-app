@@ -110,6 +110,7 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
     paddingHorizontal: Spacing.md,
     paddingBottom: Spacing.sm,
+    minHeight:35
   },
   chip: {
     paddingHorizontal: Spacing.md,
