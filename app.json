@@ -9,7 +9,7 @@
     "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/images/icon.png",
-      "bundleIdentifier": "com.mova.app",
+      "bundleIdentifier": "com.movafurniture.app",
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleLocalizations": [
@@ -19,7 +19,7 @@
       }
     },
     "android": {
-      "package": "com.mova.app",
+      "package": "com.movafurniture.app",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#F8F6F1",

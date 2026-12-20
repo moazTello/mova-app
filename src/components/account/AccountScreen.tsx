@@ -2,11 +2,13 @@ import { AppButton } from "@/components/AppButton";
 import { AppText } from "@/components/AppText";
 import { Avatar } from "@/components/Avatar";
 import { MenuRow } from "@/components/MenuRow";
+import { Support } from "@/constants/support";
 import { Screen } from "@/components/Screen";
 import { Colors, Radius, Spacing } from "@/constants/theme";
 import { changeLanguage } from "@/i18n";
 import { useAuthStore } from "@/store/authStore";
 import { router } from "expo-router";
+import * as WebBrowser from "expo-web-browser";
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Pressable, StyleSheet, View } from "react-native";
@@ -92,6 +94,11 @@ export function AccountScreen({ topItems, subtitle }: Props) {
           icon="help-circle-outline"
           label={t("support.title")}
           onPress={() => router.push("/support")}
+        />
+        <MenuRow
+          icon="shield-checkmark-outline"
+          label={t("account.privacy")}
+          onPress={() => WebBrowser.openBrowserAsync(Support.privacyUrl)}
         />
       </View>
 

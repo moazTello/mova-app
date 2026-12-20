@@ -152,7 +152,8 @@
     "myOrders": "My orders",
     "language": "Language",
     "logout": "Log out",
-    "logoutConfirm": "Do you want to log out?"
+    "logoutConfirm": "Do you want to log out?",
+    "privacy": "Privacy policy"
   },
   "catalog": {
     "newest": "Newest",
